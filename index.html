@@ -466,43 +466,77 @@
   .needle-pin.miss { background: var(--danger); }
   .needle-pin.close { background: var(--fox); }
 
-  /* Deck Controls */
-  .deck-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
-  .filter-tabs { display: inline-flex; background: #E9E4D8; padding: 3px; border-radius: 10px; gap: 2px; flex-shrink: 0; }
-  .filter-tab { border: none; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 11.5px; font-weight: 750; padding: 5px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-  .filter-tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  /* Round Header & Radar Toggle */
+  .deck-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+  .round-label {
+    font-size: 11.5px; font-weight: 850; color: var(--ink-muted);
+    letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+  }
   .radar-toggle {
     display: inline-flex; align-items: center; gap: 4px;
     font-size: 11.5px; font-weight: 800; color: var(--claim);
     background: var(--claim-bg); border: 1.5px solid #99F6E4;
-    padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer;
     font-family: inherit; white-space: nowrap; flex-shrink: 0;
   }
   .radar-toggle.off { background: var(--surface); color: var(--ink-muted); border-color: var(--border-strong); }
 
-  /* Data Slice Cards */
-  .deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .slice-card {
-    text-align: left; background: var(--surface);
+  /* Visual Low Noise vs High Noise Explainer (in Pip's Intro) */
+  .blur-guide {
+    display: flex; flex-direction: column; gap: 7px;
+    margin-top: 10px;
+  }
+  .blur-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 7px 9px; border-radius: 10px;
+    font-size: 12px; line-height: 1.35; color: var(--ink);
+  }
+  .blur-row.low { background: #ECFDF5; border: 1px solid #A7F3D0; }
+  .blur-row.high { background: #FFFBEB; border: 1px solid #FDE68A; }
+  .blur-pill {
+    font-size: 10.5px; font-weight: 850; padding: 2px 6px;
+    border-radius: 6px; white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+  }
+  .blur-row.low .blur-pill { background: #047857; color: #fff; }
+  .blur-row.high .blur-pill { background: #B45309; color: #fff; }
+
+  /* 4-Option Choice List */
+  .choice-list { display: flex; flex-direction: column; gap: 8px; }
+  .choice-btn {
+    text-align: left; width: 100%; background: var(--surface);
     border: 1.5px solid var(--border); border-radius: 15px;
-    padding: 11px 11px 10px; cursor: pointer; font-family: inherit;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
-    min-height: 98px; box-shadow: 0 3px 0 var(--border);
+    padding: 10px 12px; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; gap: 11px;
+    min-height: 62px; box-shadow: 0 3px 0 var(--border);
     transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
   }
-  .slice-card:active { transform: translateY(2px); box-shadow: none; }
-  .slice-card:hover { border-color: var(--ink-subtle); }
-  .slice-card.measured { background: #FAF8F3; border-color: #DCD6C8; }
-  .slice-card.radar-top { border-color: var(--claim); background: #F2FCF9; box-shadow: 0 3px 0 #99F6E4; }
+  .choice-btn:active { transform: translateY(2px); box-shadow: none; }
+  .choice-btn:hover { border-color: var(--ink-subtle); }
+  .choice-btn.measured { background: #FAF8F3; border-color: #DCD6C8; }
+  .choice-btn.radar-top { border-color: var(--claim); background: #F2FCF9; box-shadow: 0 3px 0 #99F6E4; }
+  .choice-letter {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: var(--surface-cream); border: 1.5px solid var(--border-strong);
+    color: var(--ink); font-size: 12.5px; font-weight: 850;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .choice-btn.radar-top .choice-letter { background: var(--claim); border-color: var(--claim); color: #fff; }
+  .choice-body { flex: 1; min-width: 0; }
   .slice-title { font-size: 13.5px; font-weight: 850; color: var(--ink); line-height: 1.24; }
-  .slice-desc { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; }
-  .slice-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
-  .badge { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; }
+  .slice-desc { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; margin-top: 2px; }
+  .choice-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
   .badge-low { background: #ECFDF5; color: #047857; }
   .badge-high { background: #FEF3C7; color: #B45309; }
   .badge-seen { background: #EFECE4; color: #5C6270; }
   .badge-radar { background: var(--claim); color: #fff; }
   .badge-aim { background: #FEF3C7; color: #92400E; }
+  .move-tag {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    color: var(--ink-muted); background: var(--surface-cream);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 1px 6px; margin-bottom: 5px;
+  }
 
   /* 1-Person Wobble In-Flow Story Card (no fixed/vh modal traps on mobile WebViews!) */
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -835,13 +869,14 @@ const LEVELS = [
       },
       {
         char: 'pip',
-        eyebrow: 'Enter the Privacy Guardian',
-        text: "Hold it, Alex! Real census records are <strong>LOCKED</strong> to protect everyone's privacy. I'll give you <strong>6 Privacy Coins</strong> to peek through my privacy blur and build a <strong>fake city</strong> instead!"
+        eyebrow: 'Meet the Privacy Noise',
+        text: "Hold it, Alex! Real census records are <strong>LOCKED</strong> to protect privacy. Spend my <strong>6 Privacy Coins</strong> to measure data slices—I add random <strong>privacy noise</strong> to hide individuals:",
+        blurGuide: true
       },
       {
         char: 'alex',
         eyebrow: 'Your Mission',
-        text: "Deal! Help me spend Pip's 6 coins wisely. <strong>2-factor cards</strong> are crisp, while <strong>3-factor cards</strong> add more blur—but untangle hidden confounders like Age &amp; City!",
+        text: "Got it! Help me spend Pip's 6 coins wisely so our fake city looks realistic <strong>overall</strong> AND tells the truth on <strong>both</strong> Degree and Work Weeks!",
         chips: ['📊 Realistic Population', '🎓 Degree → Income', '⏱️ Work Weeks → Income']
       }
     ],
@@ -889,7 +924,8 @@ const LEVELS = [
       {
         char: 'pip',
         eyebrow: '4 Causes · 7 Privacy Coins',
-        text: "Only <strong>7 Privacy Coins</strong> for all 4! Hint: shared factors like <strong>Age 60+ + Risk</strong> help every cause at once—and watch out, rare patient groups wobble fast in my blur!",
+        text: "Only <strong>7 Privacy Coins</strong> for all 4! Shared <strong>Low Noise</strong> cards like <strong>Age 60+ + Risk</strong> boost Stats cleanly, while <strong>High Noise</strong> 3-trait cards wobble more on rare groups!",
+        blurGuide: true,
         chips: ['🩺 Diabetes', '⚖️ Obesity', '❤️ High BP', '🫘 Kidney (Rare 4%)']
       }
     ],
@@ -942,8 +978,12 @@ let state = {
   coinsLeft: 6,
   roundsPlayed: 0,
   cardCounts: {},
-  filter: 'all',
+  roundOptions: [],
+  roundClaimBest: null,
+  roundAimBest: null,
+  currentSeed: 2027,
   radarOn: false,
+  showBlurHelp: false,
   wobbleShown: false,
   wobbleStep: 0,
   speech: null,
@@ -951,6 +991,32 @@ let state = {
   trueAtes: [],
   noisyTargets: [],
   baselines: null
+};
+
+const GAP_PHRASES = {
+  census: {
+    '0-2': 'degrees for young vs. older people look underrepresented',
+    '0-4': 'how income grows with age is way off in our fake town',
+    '1-4': 'big-city vs. small-town incomes are poorly represented',
+    '1-2': 'graduates in big cities vs. small towns look unbalanced',
+    '0-3': 'full-year work for young vs. older folks looks off',
+    '2-3': 'the overlap between degrees and full-year work is missing',
+    '0-1': 'the mix of young and older people across cities vs. towns looks off',
+    '2-4': 'holding a degree isn\'t connected to income properly yet',
+    '3-4': 'working full-year isn\'t connected to income properly yet'
+  },
+  hospital: {
+    '0-5': 'how age 60+ drives severe hospital risk is underrepresented',
+    '0-1': 'diabetes rates across younger vs. 60+ patients look off',
+    '0-2': 'obesity across age groups isn\'t balanced yet',
+    '0-3': 'high blood pressure in older patients looks underrepresented',
+    '0-4': 'rare kidney disease across age groups looks off',
+    '1-2': 'the overlap between diabetes and obesity isn\'t represented',
+    '1-5': 'how diabetes links to severe risk isn\'t captured yet',
+    '2-5': 'how obesity links to severe risk isn\'t captured yet',
+    '3-5': 'how high blood pressure links to severe risk isn\'t captured yet',
+    '4-5': 'how rare kidney disease links to severe risk isn\'t captured yet'
+  }
 };
 
 function cardKey(attrs) { return attrs.join('-'); }
@@ -961,12 +1027,13 @@ function initLevel(levelIdx, freshRandom = false) {
   const lvl = LEVELS[levelIdx];
   state.levelIdx = levelIdx;
   const seed = freshRandom ? Math.floor(Math.random() * 900000) + 1000 : lvl.seed;
+  state.currentSeed = seed;
   state.rng = mulberry32(seed);
   state.coinsLeft = lvl.coins;
   state.roundsPlayed = 0;
   state.cardCounts = {};
-  state.filter = 'all';
   state.radarOn = false;
+  state.showBlurHelp = false;
   state.wobbleShown = false;
   state.wobbleStep = 0;
   state.calStrength = 0.0;
@@ -988,7 +1055,7 @@ function initLevel(levelIdx, freshRandom = false) {
   state.pPreCal = state.pCurrent;
   state.pCalibrated = state.pCurrent;
   state.baselines = computeBaselines(lvl, init1Way, seed);
-  state.speech = { ...lvl.startSpeech };
+  prepareNextRound(null, null);
 }
 
 function computeBaselines(lvl, init1Way, seed) {
@@ -1023,12 +1090,12 @@ function computeBaselines(lvl, init1Way, seed) {
   return { aim: evalDist(pAim), causalAim: evalDist(pCausalAim), claim: evalDist(pClaim) };
 }
 
-function computeCardHints() {
-  const lvl = LEVELS[state.levelIdx];
+function scoreAllCards(lvl) {
   const curAtes = lvl.queries.map(q => olsATE(state.pCurrent, lvl.m, q.t, q.y, q.z));
   const curCErr = curAtes.reduce((s, a, i) => s + Math.abs(a - state.noisyTargets[i]), 0) / lvl.queries.length;
-  const scores = lvl.cards.map(card => {
-    const mReal = marginal(lvl.dist, lvl.m, card.attrs), mCur = marginal(state.pCurrent, lvl.m, card.attrs);
+  return lvl.cards.map((card, idx) => {
+    const mReal = marginal(lvl.dist, lvl.m, card.attrs);
+    const mCur = marginal(state.pCurrent, lvl.m, card.attrs);
     let l1 = 0; for (let k = 0; k < mReal.length; k++) l1 += Math.abs(mReal[k] - mCur[k]);
     const statScore = Math.max(0, l1 - 0.8 * lvl.sigma * mReal.length);
     const testMeas = [...state.measurements, { attrs: card.attrs, vals: Array.from(mReal) }];
@@ -1037,12 +1104,108 @@ function computeCardHints() {
     const nextCErr = nextAtes.reduce((s, a, i) => s + Math.abs(a - state.noisyTargets[i]), 0) / lvl.queries.length;
     const causGain = Math.max(0, curCErr - nextCErr) - (card.attrs.length === 3 ? 0.008 : 0.002);
     const seen = state.cardCounts[cardKey(card.attrs)] || 0;
-    const combined = (0.35 * statScore + 1.8 * Math.max(0, causGain)) * (seen > 0 ? 0.45 : 1);
-    return { key: cardKey(card.attrs), statScore, causGain, combined };
+    const combined = (0.35 * statScore + 1.85 * Math.max(0, causGain)) * (seen > 0 ? 0.38 : 1);
+    return { idx, card, key: cardKey(card.attrs), l1, statScore, causGain, combined, seen };
   });
-  const sortedClaim = [...scores].sort((a, b) => b.combined - a.combined);
-  const sortedAim = [...scores].sort((a, b) => b.statScore - a.statScore);
-  return { claimTop: new Set(sortedClaim.slice(0, 2).map(s => s.key)), aimTop: sortedAim[0]?.key };
+}
+
+// Curate 4 distinct options + a specific, context-aware question for THIS coin!
+function prepareNextRound(prevTag, prevInfo) {
+  const lvl = LEVELS[state.levelIdx];
+  const scored = scoreAllCards(lvl);
+  const curAtes = lvl.queries.map(q => olsATE(state.pCurrent, lvl.m, q.t, q.y, q.z));
+  const curME = marginalError(lvl.dist, state.pCurrent, lvl.m);
+  const pop = popMatchScore(curME, lvl);
+
+  const byClaim = [...scored].sort((a, b) => b.combined - a.combined);
+  const byStat = [...scored].sort((a, b) => (b.statScore * (b.seen ? 0.4 : 1)) - (a.statScore * (a.seen ? 0.4 : 1)));
+  const threeWays = byClaim.filter(s => s.card.attrs.length === 3);
+  const twoWays = byStat.filter(s => s.card.attrs.length === 2);
+
+  // Pick 4 meaningful, non-duplicate choices with a clean mix of Low-Blur (2-factor) & High-Blur (3-factor):
+  // 1) Best CLAIM move, 2) Best 2-factor Stats move (AIM), 3) Best 3-factor confounder move, 4) Contrasting 2-factor query/gap move
+  const picked = [];
+  const addPick = (item) => {
+    if (item && !picked.includes(item.idx) && picked.length < 4) picked.push(item.idx);
+  };
+
+  addPick(byClaim[0]);
+  addPick(twoWays.find(s => !picked.includes(s.idx) && s.seen === 0) || twoWays.find(s => !picked.includes(s.idx)));
+  addPick(threeWays.find(s => !picked.includes(s.idx) && s.seen === 0) || threeWays.find(s => !picked.includes(s.idx)));
+
+  // 4th slot: prefer an unmeasured 2-factor card touching the most off-target causal query, or next best 2-factor
+  const worstQIdx = curAtes.reduce((best, a, i) =>
+    Math.abs(a - state.noisyTargets[i]) > Math.abs(curAtes[best] - state.noisyTargets[best]) ? i : best, 0
+  );
+  const worstQ = lvl.queries[worstQIdx];
+  addPick(twoWays.find(s => !picked.includes(s.idx) && s.seen === 0 && s.card.attrs.includes(worstQ.t)));
+  addPick(twoWays.find(s => !picked.includes(s.idx) && s.seen === 0));
+  for (const s of byClaim) addPick(s);
+
+  // Deterministically shuffle the 4 options so the best choice rotates across A/B/C/D!
+  const shufRng = mulberry32(state.currentSeed + state.roundsPlayed * 97 + 13);
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(shufRng() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+
+  state.roundOptions = picked;
+  state.roundClaimBest = picked.reduce((best, idx) => {
+    const sB = scored[best], sI = scored[idx];
+    return sI.combined > sB.combined ? idx : best;
+  }, picked[0]);
+  state.roundAimBest = picked.reduce((best, idx) => {
+    const sB = scored[best], sI = scored[idx];
+    return sI.statScore > sB.statScore ? idx : best;
+  }, picked[0]);
+
+  // Build a fresh, conversational question tailored to what is ACTUALLY wrong right now!
+  const tagHtml = prevTag ? `<div class="move-tag">${prevTag}</div>` : '';
+  let char = lvl.heroChar, tone = 'claim', shake = false, qText = '';
+
+  // Find biggest 2-way gap among our current 4 choices (or overall) for natural subgroup observations
+  const phrases = GAP_PHRASES[lvl.id] || {};
+  const gap2Cards = twoWays.filter(s => phrases[s.key] && s.seen === 0);
+  const topGapCard = gap2Cards[0];
+
+  // Check if any effect wildly overshot target (confounding trap!)
+  const overshootIdx = curAtes.findIndex((a, i) => a > state.noisyTargets[i] + 0.10);
+  // Check if any causal query is still stuck near 0%
+  const zeroIdx = curAtes.findIndex((a, i) => Math.abs(a) < 0.02 && Math.abs(state.noisyTargets[i]) > 0.04);
+
+  if (state.roundsPlayed === 0) {
+    char = lvl.heroChar; tone = 'claim';
+    qText = lvl.id === 'census'
+      ? "Our fake town only has basic single counts, so both causal meters sit at <strong>0%</strong>. Which of these 4 slices should we peek at first?"
+      : "All 4 hospital risk meters sit at <strong>0%</strong>! Should we start with a shared factor like <strong>Age 60+</strong>, or link one condition first?";
+  } else if (prevInfo && prevInfo.rareBlur) {
+    char = 'pipShock'; tone = 'fox'; shake = true;
+    qText = "Whew, only ~4% of patients have <strong>Kidney Disease</strong>, so my privacy blur shook those tiny counts! What should we measure next to steady the dataset?";
+  } else if (overshootIdx >= 0) {
+    const oq = lvl.queries[overshootIdx];
+    char = 'pipShock'; tone = 'danger'; shake = true;
+    qText = `Whoa! Our fake data thinks <strong>${oq.short}</strong> adds <strong>${pct(curAtes[overshootIdx])}</strong>—way too high! Confounders like <strong>${lvl.attrs[0]}</strong> are skewing it. Which option untangles them?`;
+  } else if (state.coinsLeft === 1) {
+    char = 'pip'; tone = 'fox';
+    qText = `Last Privacy Coin! Pick the final slice that helps most before I unleash my free <strong>Gentle Nudge</strong> trick!`;
+  } else if (zeroIdx >= 0 && state.roundsPlayed % 2 === 1) {
+    const zq = lvl.queries[zeroIdx];
+    char = lvl.heroChar; tone = 'claim';
+    qText = zq.rare
+      ? `Hmm, rare <strong>${zq.short}</strong> (~4% of patients) is still stuck near <strong>0%</strong>! Which option helps capture it without too much blur?`
+      : `Hmm, <strong>${zq.label}</strong> is still stuck near <strong>0%</strong> in our fake data! What can we choose now to bring it closer?`;
+  } else if (topGapCard && pop < 90) {
+    char = lvl.heroChar; tone = 'claim';
+    qText = `Hmm, it seems like <strong>${phrases[topGapCard.key]}</strong>. What can we choose now to make our fake data better?`;
+  } else {
+    const wq = lvl.queries[worstQIdx];
+    char = state.roundsPlayed % 2 === 0 ? lvl.heroChar : 'pip';
+    tone = char === 'pip' ? 'fox' : 'claim';
+    qText = `Getting closer! <strong>${wq.short}</strong> is currently at <strong>${pct(curAtes[worstQIdx])}</strong> (target ~${pct(state.noisyTargets[worstQIdx])}). Which of these 4 choices should we spend a coin on?`;
+  }
+
+  state.speech = { char, tone, text: tagHtml + qText };
+  state.shakeBubble = shake;
 }
 
 // ============================================================================
@@ -1076,96 +1239,24 @@ function startGame(freshRandom = false) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function setFilter(f) { state.filter = f; render(); }
-
 function toggleRadar() {
   state.radarOn = !state.radarOn;
-  if (state.radarOn) {
-    state.speech = {
-      char: 'pip', tone: 'claim',
-      text: "Psst! I switched on <strong>CLAIM's Radar</strong>—cards marked <strong>★ CLAIM Pick</strong> balance BOTH overall stats and causal truth!"
-    };
-  } else {
-    state.speech = {
-      char: LEVELS[state.levelIdx].heroChar, tone: 'claim',
-      text: "Flying solo without radar—love the confidence! Pick whichever Data Card looks smartest."
-    };
-  }
   render();
 }
 
-function generateReactionSpeech(lvl, card, beforeAtes, afterAtes, beforeME, afterME) {
-  const label = card.attrs.map(a => lvl.attrs[a]).join(' + ');
-  const hitCount = afterAtes.filter((a, i) => Math.abs(a - state.noisyTargets[i]) <= lvl.queries[i].bandHalf).length;
-  const popDelta = popMatchScore(afterME, lvl) - popMatchScore(beforeME, lvl);
-
-  // Check if any effect wildly overshot (classic confounding trap!)
-  for (let i = 0; i < lvl.queries.length; i++) {
-    const q = lvl.queries[i];
-    if (afterAtes[i] > state.noisyTargets[i] + 0.11 && afterAtes[i] > beforeAtes[i] + 0.08) {
-      return {
-        char: 'pipShock', tone: 'danger', shake: true,
-        text: `Whoa! <strong>${q.short}</strong> jumped to <strong>${pct(afterAtes[i])}</strong>! Don't get fooled—confounders like <strong>${lvl.attrs[0]}</strong> are inflating it. Try a 3-factor card to untangle them!`
-      };
-    }
-  }
-
-  // Rare Kidney noise reaction on Level 2
-  if (lvl.id === 'hospital' && card.attrs.includes(4) && card.attrs.length === 3) {
-    return {
-      char: 'pipShock', tone: 'fox', shake: true,
-      text: `Whew! Only ~4% of patients have <strong>Kidney Disease</strong>, so splitting into 3 factors gave my privacy blur a workout!`
-    };
-  }
-
-  // Last coin warning!
-  if (state.coinsLeft === 1) {
-    return {
-      char: 'pip', tone: 'fox',
-      text: `Peeked at <strong>${label}</strong>! Only <strong>1 Privacy Coin</strong> left—make it count, then I'll show you my free final trick!`
-    };
-  }
-
-  // Celebratory all-hit!
-  if (hitCount === lvl.queries.length) {
-    return {
-      char: lvl.heroChar, tone: 'claim',
-      text: `Woohoo! Every causal needle is inside its target zone after <strong>${label}</strong>! Keep an eye on <strong>Stats Match</strong> too!`
-    };
-  }
-
-  // Big causal improvement
-  let bestQ = 0, bestGain = 0;
-  for (let i = 0; i < lvl.queries.length; i++) {
-    const g = Math.abs(beforeAtes[i] - state.noisyTargets[i]) - Math.abs(afterAtes[i] - state.noisyTargets[i]);
-    if (g > bestGain) { bestGain = g; bestQ = i; }
-  }
-  if (bestGain >= 0.04) {
-    const q = lvl.queries[bestQ];
-    return {
-      char: lvl.heroChar, tone: 'claim',
-      text: `Nice pick on <strong>${label}</strong>! <strong>${q.short}</strong> moved ${pct(beforeAtes[bestQ])} → <strong>${pct(afterAtes[bestQ])}</strong>, right toward the target!`
-    };
-  }
-
-  if (popDelta >= 3) {
-    return {
-      char: lvl.heroChar, tone: 'claim',
-      text: `Clean slice! <strong>${label}</strong> boosted our overall Population Match by <strong>+${popDelta}%</strong>.`
-    };
-  }
-
-  if (card.attrs.length === 3) {
-    return {
-      char: 'pip', tone: 'fox', shake: true,
-      text: `Measured <strong>${label}</strong>—3-factor cards have tiny subgroups, so my privacy blur shook the counts a bit!`
-    };
-  }
-
-  return {
-    char: 'pip', tone: 'fox',
-    text: `Peeked at <strong>${label}</strong> with light privacy blur! Check which needle still needs help.`
-  };
+function renderBlurGuideHtml() {
+  return `
+    <div class="blur-guide">
+      <div class="blur-row low">
+        <span class="blur-pill">✨ Low Noise</span>
+        <span><strong>2 traits (big groups):</strong> Tiny random error (~1–2%) → safely boosts <strong>Stats Match</strong>.</span>
+      </div>
+      <div class="blur-row high">
+        <span class="blur-pill">🌫️ High Noise</span>
+        <span><strong>3 traits (tiny groups):</strong> Bigger random error (~4–6%) → can <strong>wobble Stats or needles</strong>, but untangles causes!</span>
+      </div>
+    </div>
+  `;
 }
 
 function pickCard(cardIdx) {
@@ -1175,7 +1266,13 @@ function pickCard(cardIdx) {
   const beforeME = marginalError(lvl.dist, state.pCurrent, lvl.m);
   const sigma = card.attrs.length === 3 ? lvl.sigma * 1.15 : lvl.sigma;
 
-  state.measurements.push(measureNoisy(lvl.dist, lvl.m, card.attrs, sigma, state.rng));
+  const realMarg = marginal(lvl.dist, lvl.m, card.attrs);
+  const ms = measureNoisy(lvl.dist, lvl.m, card.attrs, sigma, state.rng);
+  let l1Noise = 0;
+  for (let i = 0; i < realMarg.length; i++) l1Noise += Math.abs(ms.vals[i] - realMarg[i]);
+  const noisePts = Math.max(1, Math.round(l1Noise * 50));
+
+  state.measurements.push(ms);
   state.pCurrent = fitIPF(lvl.m, state.measurements);
   state.coinsLeft -= 1;
   state.roundsPlayed += 1;
@@ -1183,10 +1280,38 @@ function pickCard(cardIdx) {
 
   const afterAtes = lvl.queries.map(q => olsATE(state.pCurrent, lvl.m, q.t, q.y, q.z));
   const afterME = marginalError(lvl.dist, state.pCurrent, lvl.m);
+  const label = card.attrs.map(a => lvl.attrs[a]).join(' + ');
+  const popDelta = popMatchScore(afterME, lvl) - popMatchScore(beforeME, lvl);
 
-  const rx = generateReactionSpeech(lvl, card, beforeAtes, afterAtes, beforeME, afterME);
-  state.speech = rx;
-  state.shakeBubble = !!rx.shake;
+  // Build crisp 1-line outcome tag showing BOTH actual privacy noise injected AND its effect on results!
+  let biggestQ = 0, biggestShift = 0;
+  for (let i = 0; i < lvl.queries.length; i++) {
+    const sh = Math.abs(afterAtes[i] - beforeAtes[i]);
+    if (sh > biggestShift) { biggestShift = sh; biggestQ = i; }
+  }
+  const parts = [`${card.attrs.length === 3 ? '🌫️' : '✨'} ${label}`, `noise ±${noisePts}%`];
+  if (biggestShift >= 0.03) {
+    parts.push(`${lvl.queries[biggestQ].short} ${pct(beforeAtes[biggestQ])}→${pct(afterAtes[biggestQ])}`);
+  }
+  if (popDelta !== 0) {
+    parts.push(`Stats ${popDelta > 0 ? '+' : ''}${popDelta}%`);
+  }
+  const tag = parts.join(' · ');
+
+  const rareBlur = (lvl.id === 'hospital' && card.attrs.includes(4) && card.attrs.length === 3);
+
+  if (state.coinsLeft === 0) {
+    state.pPreCal = state.pCurrent;
+    state.calStrength = 0.0;
+    state.pCalibrated = state.pPreCal;
+    state.phase = 'calibrate';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  // Prepare the next coin's dynamic question + 4 options right now!
+  prepareNextRound(tag, { rareBlur });
 
   if (lvl.hasWobblePopup && !state.wobbleShown && state.roundsPlayed === lvl.wobbleAfterRound) {
     state.wobbleShown = true;
@@ -1197,14 +1322,7 @@ function pickCard(cardIdx) {
     return;
   }
 
-  if (state.coinsLeft === 0) {
-    state.pPreCal = state.pCurrent;
-    state.calStrength = 0.0;
-    state.pCalibrated = state.pPreCal;
-    state.phase = 'calibrate';
-  }
   render();
-  if (state.phase === 'calibrate') window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function updateCalibration(val) {
@@ -1514,6 +1632,7 @@ function render() {
 
         <div class="bubble-hero">
           ${beat.text}
+          ${beat.blurGuide ? renderBlurGuideHtml() : ''}
           ${beat.chips ? `
             <div class="mission-chips">
               ${beat.chips.map(ch => `<span class="m-chip">${ch}</span>`).join('')}
@@ -1535,12 +1654,12 @@ function render() {
     return;
   }
 
-  // PHASE 2: LIVE CARD-PICKING GAME WITH REACTIVE SPEECH BUBBLE
+  // PHASE 2: LIVE 4-OPTION QUESTION & CHOICE ROUND
   if (state.phase === 'play') {
     const me = marginalError(lvl.dist, state.pCurrent, lvl.m), pop = popMatchScore(me, lvl);
     const popColor = pop >= 88 ? 'var(--claim)' : (pop >= 72 ? 'var(--fox)' : 'var(--danger)');
-    const hints = state.radarOn ? computeCardHints() : null;
-    const visibleCards = lvl.cards.map((c, idx) => ({ ...c, idx })).filter(c => state.filter === 'all' || String(c.attrs.length) === state.filter);
+    const coinNum = state.roundsPlayed + 1;
+    const letters = ['A', 'B', 'C', 'D'];
 
     root.innerHTML = `
       <section class="hud" aria-label="Live progress">
@@ -1557,34 +1676,33 @@ function render() {
         <div class="meters-grid">${renderCausalMetersHtml(state.pCurrent, lvl, false)}</div>
       </section>
 
-      <!-- Live Talking Character Bubble -->
-      <section aria-live="polite" style="margin:4px 0 4px;">
+      <!-- Live Talking Character Bubble Asking This Coin's Question -->
+      <section aria-live="polite" style="margin:2px 0;">
         ${renderDialogueRow(state.speech.char, state.speech.text, state.speech.tone, state.shakeBubble)}
       </section>
 
       <div class="deck-controls">
-        <div class="filter-tabs" role="tablist">
-          <button class="filter-tab ${state.filter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All (${lvl.cards.length})</button>
-          <button class="filter-tab ${state.filter === '2' ? 'active' : ''}" onclick="setFilter('2')">2-Factor</button>
-          <button class="filter-tab ${state.filter === '3' ? 'active' : ''}" onclick="setFilter('3')">3-Factor</button>
-        </div>
+        <span class="round-label">🪙 Coin ${coinNum} of ${lvl.coins} · Pick 1 of 4</span>
         <button id="btn-radar" class="radar-toggle ${state.radarOn ? '' : 'off'}" onclick="toggleRadar()">${state.radarOn ? '📡 Radar: ON' : '📡 Radar: OFF'}</button>
       </div>
 
-      <section class="deck-grid" aria-label="Choose a data card to measure">
-        ${visibleCards.map(c => {
+      <section class="choice-list" aria-label="Choose 1 of 4 data slices">
+        ${state.roundOptions.map((cardIdx, slot) => {
+          const c = lvl.cards[cardIdx];
           const k = cardKey(c.attrs), seen = state.cardCounts[k] || 0, is3 = c.attrs.length === 3;
-          const isClaimTop = hints && hints.claimTop.has(k), isAimTop = hints && hints.aimTop === k && !isClaimTop;
+          const isClaimTop = state.radarOn && cardIdx === state.roundClaimBest;
+          const isAimTop = state.radarOn && cardIdx === state.roundAimBest && !isClaimTop;
           const title = c.attrs.map(a => lvl.attrs[a]).join(' + ');
           return `
-            <button id="card-${c.idx}" class="slice-card ${seen ? 'measured' : ''} ${isClaimTop ? 'radar-top' : ''}" onclick="pickCard(${c.idx})">
-              <div>
+            <button id="opt-${slot}" data-card="${cardIdx}" class="choice-btn ${seen ? 'measured' : ''} ${isClaimTop ? 'radar-top' : ''}" onclick="pickCard(${cardIdx})">
+              <span class="choice-letter">${letters[slot]}</span>
+              <div class="choice-body">
                 <div class="slice-title">${title}</div>
-                <div class="slice-desc" style="margin-top:3px;">${c.desc}</div>
+                <div class="slice-desc">${c.desc}</div>
               </div>
-              <div class="slice-meta">
-                <span class="badge ${is3 ? 'badge-high' : 'badge-low'}">${is3 ? '🌫️ High Blur' : '✨ Low Blur'}</span>
-                ${isClaimTop ? '<span class="badge badge-radar">★ CLAIM Pick</span>' : ''}
+              <div class="choice-right">
+                <span class="badge ${is3 ? 'badge-high' : 'badge-low'}">${is3 ? '🌫️ High Noise' : '✨ Low Noise'}</span>
+                ${isClaimTop ? '<span class="badge badge-radar">★ CLAIM</span>' : ''}
                 ${isAimTop ? '<span class="badge badge-aim">Stats Pick</span>' : ''}
                 ${seen ? `<span class="badge badge-seen">×${seen}</span>` : ''}
               </div>
